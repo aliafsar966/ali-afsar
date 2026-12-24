@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علی افسر | مشاور فروش ازکی</title>
+  <title>علی افسر | مشاور فروش بیمه ازکی</title>
+  <meta name="description" content="کارت ویزیت دیجیتال آقای علی افسر، مشاور فروش بیمه ازکی در همدان — صدور انواع بیمه‌نامه ثالث، بدنه، عمر، درمان و مسئولیت" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
   <style>
     :root {
+      --navy: #082447;
       --primary: #0062cc;
-      --primary-light: #0099ff;
-      --accent: #f5b942;
+      --primary-light: #0095ff;
+      --gold: #efb324;
       --green: #1ea853;
-      --green-dark: #168741;
+      --green-dark: #158440;
+      --bale: #0b9b7d;
       --bg: #eef4fa;
       --card: #ffffff;
-      --text: #1b2a41;
-      --muted: #5c6f88;
-      --border: #e3ecf5;
+      --surface: #f7fbff;
+      --text: #162942;
+      --muted: #5a6e87;
+      --border: #dfe9f4;
     }
 
     * {
@@ -24,34 +28,44 @@
       margin: 0;
       padding: 0;
       font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: linear-gradient(160deg, #e6f0fa 0%, #f7fafd 100%);
+      background: linear-gradient(160deg, #e3eef9 0%, #f5f9fd 55%, #eaf3fc 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 20px 14px 36px;
+      padding: 18px 14px 40px;
     }
 
     .card {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: var(--card);
-      border-radius: 26px;
+      border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 66, 138, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 50px rgba(8, 36, 71, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
     .header {
-      background: linear-gradient(135deg, #003e8a 0%, var(--primary) 55%, var(--primary-light) 100%);
-      padding: 24px 20px 66px;
+      background: linear-gradient(135deg, #003475 0%, var(--primary) 55%, var(--primary-light) 100%);
+      padding: 22px 20px 70px;
       text-align: center;
       position: relative;
       color: #fff;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 30%, rgba(239, 179, 36, 0.14), transparent 40%);
+      pointer-events: none;
     }
 
     .header::after {
@@ -60,33 +74,35 @@
       bottom: -1px;
       left: 0;
       right: 0;
-      height: 32px;
+      height: 34px;
       background: var(--card);
-      border-radius: 28px 28px 0 0;
+      border-radius: 30px 30px 0 0;
     }
 
     .brand-badge {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 5px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       backdrop-filter: blur(6px);
     }
 
     .avatar-wrap {
       position: relative;
-      width: 112px;
-      height: 112px;
-      margin: -58px auto 14px;
+      width: 116px;
+      height: 116px;
+      margin: -62px auto 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      background: linear-gradient(135deg, var(--gold), var(--primary-light), var(--primary));
       padding: 4px;
-      box-shadow: 0 10px 24px rgba(0, 98, 204, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 98, 204, 0.26);
       z-index: 2;
     }
 
@@ -111,8 +127,8 @@
 
     .avatar-fallback {
       display: none;
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       color: var(--primary);
     }
 
@@ -129,45 +145,127 @@
       align-items: center;
       justify-content: center;
       color: #fff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
     .body {
-      padding: 0 20px 24px;
+      padding: 0 18px 24px;
       text-align: center;
     }
 
     h1 {
       font-size: 25px;
       font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
+      color: var(--navy);
+      margin-bottom: 3px;
     }
 
     .subtitle {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       margin-bottom: 12px;
     }
 
     .services {
-      display: inline-block;
-      background: #f0f6fd;
-      color: #2f4b6e;
+      display: block;
+      background: #eef6ff;
+      border-right: 4px solid var(--gold);
+      color: #213e63;
       font-size: 12.5px;
-      padding: 7px 14px;
+      font-weight: 600;
+      padding: 9px 14px;
       border-radius: 12px;
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 4px 9px;
+      text-align: right;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #ebf4ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 98, 204, 0.1);
+    }
+
+    .action-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .btn-call svg { color: var(--primary); }
+    .btn-sms svg { color: #0ea5e9; }
+    .btn-bale svg { color: var(--bale); }
+    .btn-share svg { color: #64748b; }
+
+    .save-btn {
+      width: 100%;
+      border: none;
+      border-radius: 17px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(30, 168, 83, 0.28);
       margin-bottom: 20px;
-      line-height: 1.7;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .save-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .save-btn:active {
+      transform: scale(0.98);
     }
 
     .info-list {
-      background: #f8fbff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       text-align: right;
     }
 
@@ -175,7 +273,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 15px;
+      padding: 13px 14px;
       text-decoration: none;
       color: var(--text);
       border-bottom: 1px solid var(--border);
@@ -193,16 +291,16 @@
     .info-label {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-size: 13.5px;
       color: var(--muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .info-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       background: #e4f0ff;
       color: var(--primary);
       display: flex;
@@ -215,76 +313,162 @@
       direction: ltr;
       font-size: 15px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--navy);
       letter-spacing: 0.4px;
     }
 
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+    .address-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: right;
     }
 
-    .action-btn {
+    .address-row {
       display: flex;
-      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .address-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .postal-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px dashed #c8dbf0;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+
+    .postal-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .postal-value {
+      direction: ltr;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.7px;
+    }
+
+    .address-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 6px;
-      background: #f8fbff;
+      padding: 9px 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      border-radius: 15px;
+      background: #ffffff;
+      color: var(--primary);
       text-decoration: none;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .action-btn:hover {
-      background: #edf5ff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 98, 204, 0.1);
-    }
-
-    .action-btn svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .btn-call svg { color: var(--primary); }
-    .btn-sms svg { color: #0ea5e9; }
-    .btn-wa svg { color: #25d366; }
-    .btn-share svg { color: #64748b; }
-
-    .save-btn {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
-      color: #fff;
-      padding: 15px 18px;
-      font-size: 16px;
+      font-size: 12.5px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(30, 168, 83, 0.28);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    .save-btn:hover {
-      filter: brightness(1.04);
+    .mini-btn:hover {
+      background: #ebf4ff;
       transform: translateY(-1px);
     }
 
-    .save-btn:active {
-      transform: scale(0.98);
+    .social-section {
+      margin-bottom: 16px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .social-grid.two-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(8, 36, 71, 0.08);
+      border-color: #bfd8f5;
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
+      min-width: 0;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .social-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .social-handle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      direction: ltr;
+      display: block;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .social-arrow {
+      color: #93a7be;
+      flex-shrink: 0;
     }
 
     .toast {
@@ -292,15 +476,18 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: #1b2a41;
+      background: var(--navy);
       color: #fff;
-      padding: 10px 18px;
-      border-radius: 12px;
+      padding: 11px 20px;
+      border-radius: 14px;
       font-size: 13px;
+      font-weight: 600;
       opacity: 0;
       transition: all 0.25s ease;
       pointer-events: none;
       z-index: 99;
+      box-shadow: 0 10px 25px rgba(8, 36, 71, 0.28);
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -309,9 +496,11 @@
     }
 
     .footer {
-      margin-top: 18px;
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       font-size: 11.5px;
-      color: #8a9bb0;
+      color: #8295ab;
     }
   </style>
 </head>
@@ -337,7 +526,7 @@
           <path d="m9 12 2 2 4-4"></path>
         </svg>
       </div>
-      <div class="verified" title="مشاور رسمی">
+      <div class="verified" title="مشاور رسمی ازکی">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
@@ -346,11 +535,59 @@
 
     <section class="body">
       <h1>علی افسر</h1>
-      <p class="subtitle">مشاور فروش ازکی</p>
+      <p class="subtitle">مشاور فروش بیمه ازکی</p>
       <div class="services">
         صدور انواع بیمه‌نامه: ثالث • بدنه • عمر • درمان • مسئولیت
       </div>
 
+      <!-- دکمه‌های دسترسی سریع -->
+      <div class="quick-actions">
+        <a class="action-btn btn-call" href="tel:+989188180128">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>تماس</span>
+        </a>
+
+        <a class="action-btn btn-sms" href="sms:+989188180128">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>پیامک</span>
+        </a>
+
+        <a class="action-btn btn-bale" href="https://ble.ir/aliafsar9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>بله</span>
+        </a>
+
+        <button class="action-btn btn-share" type="button" onclick="shareCard()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>ارسال</span>
+        </button>
+      </div>
+
+      <!-- دکمه اصلی ذخیره مخاطب -->
+      <button class="save-btn" type="button" onclick="downloadVCard()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+        <span>ذخیره در مخاطبین گوشی</span>
+      </button>
+
+      <!-- شماره‌های تماس -->
+      <div class="section-title">شماره‌های تماس</div>
       <div class="info-list">
         <a class="info-item" href="tel:+989188180128">
           <span class="info-label">
@@ -390,98 +627,229 @@
         </a>
       </div>
 
-      <div class="quick-actions">
-        <a class="action-btn btn-call" href="tel:+989188180128">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span>تماس</span>
-        </a>
+      <!-- نشانی و کد پستی -->
+      <div class="section-title">نشانی دفتر و کد پستی</div>
+      <div class="address-card">
+        <div class="address-row">
+          <span class="info-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <div class="address-text">
+            همدان، خیابان سی‌متری فرهنگ، میدان ادب، نبش آرام غربی
+          </div>
+        </div>
 
-        <a class="action-btn btn-sms" href="sms:+989188180128">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <span>پیامک</span>
-        </a>
+        <div class="postal-box">
+          <span class="postal-label">کد پستی:</span>
+          <span class="postal-value">6515717776</span>
+        </div>
 
-        <a class="action-btn btn-wa" href="https://wa.me/989188180128" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          <span>واتساپ</span>
-        </a>
+        <div class="address-actions">
+          <a
+            class="mini-btn"
+            href="https://www.google.com/maps/search/?api=1&query=%D9%87%D9%85%D8%AF%D8%A7%D9%86+%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86+%D8%B3%DB%8C+%D9%85%D8%AA%D8%B1%DB%8C+%D9%81%D8%B1%D9%87%D9%86%DA%AF+%D9%85%DB%8C%D8%AF%D8%A7%D9%86+%D8%A7%D8%AF%D8%A8+%D8%A2%D8%B1%D8%A7%D9%85+%D8%BA%D8%B1%D8%A8%DB%8C"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>مسیریابی روی نقشه</span>
+          </a>
 
-        <button class="action-btn btn-share" type="button" onclick="shareCard()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-          <span>ارسال</span>
-        </button>
+          <button class="mini-btn" type="button" onclick="copyText('6515717776', 'کد پستی کپی شد.')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>کپی کد پستی</span>
+          </button>
+        </div>
       </div>
 
-      <button class="save-btn" type="button" onclick="downloadVCard()">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="8.5" cy="7" r="4"></circle>
-          <line x1="20" y1="8" x2="20" y2="14"></line>
-          <line x1="23" y1="11" x2="17" y2="11"></line>
-        </svg>
-        <span>ذخیره به عنوان مخاطب</span>
-      </button>
+      <!-- شبکه‌های اجتماعی و پیام‌رسان‌ها -->
+      <div id="social-section" class="social-section">
+        <div class="section-title">شبکه‌های اجتماعی و پیام‌رسان‌ها</div>
+        <div id="social-grid" class="social-grid"></div>
+      </div>
 
-      <div class="footer">کارت ویزیت دیجیتال علی افسر • مشاور فروش ازکی</div>
+      <div class="footer">کارت ویزیت دیجیتال علی افسر • مشاور فروش بیمه ازکی</div>
     </section>
   </main>
 
   <div id="toast" class="toast"></div>
 
   <script>
+    /* =====================================================================
+       تنظیمات شبکه‌های اجتماعی:
+       هر زمان خواستید اکانت جدید اضافه کنید، کافی است مقدار روبه‌روی آن را
+       داخل گیومه وارد کنید تا دکمه‌اش به‌صورت خودکار با آیکون اختصاصی نمایش داده شود.
+       ===================================================================== */
+    const SOCIAL_CONFIG = {
+      bale: "aliafsar9",       // آیدی بله (بدون @) — فعال
+      whatsapp: "",            // مثال برای فعال‌سازی: "989188180128"
+      instagram: "",           // مثال برای فعال‌سازی: "ali.afsar.bimeh" (بدون @)
+      telegram: "",            // مثال برای فعال‌سازی: "aliafsar9" (بدون @)
+      eitaa: "",               // مثال برای فعال‌سازی: "aliafsar9" (بدون @)
+      rubika: "",              // مثال برای فعال‌سازی: "aliafsar9" (بدون @)
+      website: ""              // مثال برای فعال‌سازی: "https://azki.com"
+    };
+
+    const SOCIAL_PLATFORMS = [
+      {
+        key: "bale",
+        name: "پیام‌رسان بله",
+        color: "#0b9b7d",
+        buildUrl: (v) => `https://ble.ir/${v.replace(/^@/, "")}`,
+        formatHandle: (v) => `@${v.replace(/^@/, "")}`,
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`
+      },
+      {
+        key: "whatsapp",
+        name: "واتساپ",
+        color: "#22c55e",
+        buildUrl: (v) => `https://wa.me/${v.replace(/[^0-9]/g, "")}`,
+        formatHandle: (v) => `+${v.replace(/[^0-9]/g, "")}`,
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`
+      },
+      {
+        key: "instagram",
+        name: "اینستاگرام",
+        color: "linear-gradient(135deg, #f58529, #dd2a7b, #8134af)",
+        buildUrl: (v) => `https://instagram.com/${v.replace(/^@/, "")}`,
+        formatHandle: (v) => `@${v.replace(/^@/, "")}`,
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
+      },
+      {
+        key: "telegram",
+        name: "تلگرام",
+        color: "#0088cc",
+        buildUrl: (v) => `https://t.me/${v.replace(/^@/, "")}`,
+        formatHandle: (v) => `@${v.replace(/^@/, "")}`,
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`
+      },
+      {
+        key: "eitaa",
+        name: "ایتا",
+        color: "#ef6c00",
+        buildUrl: (v) => `https://eitaa.com/${v.replace(/^@/, "")}`,
+        formatHandle: (v) => `@${v.replace(/^@/, "")}`,
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg>`
+      },
+      {
+        key: "rubika",
+        name: "روبیکا",
+        color: "#7c3aed",
+        buildUrl: (v) => `https://rubika.ir/${v.replace(/^@/, "")}`,
+        formatHandle: (v) => `@${v.replace(/^@/, "")}`,
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`
+      },
+      {
+        key: "website",
+        name: "وب‌سایت",
+        color: "#0062cc",
+        buildUrl: (v) => (v.startsWith("http") ? v : `https://${v}`),
+        formatHandle: (v) => v.replace(/^https?:\/\//, ""),
+        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+      }
+    ];
+
+    function renderSocialLinks() {
+      const grid = document.getElementById("social-grid");
+      const section = document.getElementById("social-section");
+      const activeItems = SOCIAL_PLATFORMS.filter(
+        (p) => SOCIAL_CONFIG[p.key] && SOCIAL_CONFIG[p.key].trim() !== ""
+      );
+
+      if (activeItems.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      if (activeItems.length >= 2) {
+        grid.classList.add("two-cols");
+      }
+
+      grid.innerHTML = activeItems.map((p) => {
+        const val = SOCIAL_CONFIG[p.key].trim();
+        const url = p.buildUrl(val);
+        const handle = p.formatHandle(val);
+        return `
+          <a class="social-card" href="${url}" target="_blank" rel="noopener">
+            <div class="social-left">
+              <span class="social-icon" style="background: ${p.color};">${p.icon}</span>
+              <div>
+                <span class="social-name">${p.name}</span>
+                <span class="social-handle">${handle}</span>
+              </div>
+            </div>
+            <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+        `;
+      }).join("");
+    }
+
     function showToast(message) {
-      const toast = document.getElementById('toast');
+      const toast = document.getElementById("toast");
       toast.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (err) {
+        showToast(text);
+      }
     }
 
     function downloadVCard() {
+      const extraSocialNotes = SOCIAL_PLATFORMS
+        .filter((p) => SOCIAL_CONFIG[p.key] && SOCIAL_CONFIG[p.key].trim() !== "")
+        .map((p) => `${p.name}: ${p.formatHandle(SOCIAL_CONFIG[p.key].trim())}`)
+        .join(" | ");
+
       const vcardLines = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N;CHARSET=UTF-8:افسر;علی;;;',
-        'FN;CHARSET=UTF-8:علی افسر - مشاور فروش ازکی',
-        'ORG;CHARSET=UTF-8:ازکی',
-        'TITLE;CHARSET=UTF-8:مشاور فروش بیمه',
-        'TEL;TYPE=CELL,VOICE:+989188180128',
-        'TEL;TYPE=WORK,VOICE:+988138227307',
-        'TEL;TYPE=WORK,VOICE:+988138227685',
-        'URL:https://azki.com',
-        'NOTE;CHARSET=UTF-8:صدور انواع بیمه‌نامه (ثالث، بدنه، عمر، درمان، مسئولیت)',
-        'END:VCARD'
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N;CHARSET=UTF-8:افسر;علی;;;",
+        "FN;CHARSET=UTF-8:علی افسر - مشاور فروش بیمه ازکی",
+        "ORG;CHARSET=UTF-8:ازکی",
+        "TITLE;CHARSET=UTF-8:مشاور فروش بیمه",
+        "TEL;TYPE=CELL,VOICE:+989188180128",
+        "TEL;TYPE=WORK,VOICE:+988138227307",
+        "TEL;TYPE=WORK,VOICE:+988138227685",
+        "ADR;TYPE=WORK;CHARSET=UTF-8:;;خیابان سی‌متری فرهنگ، میدان ادب، نبش آرام غربی;همدان;;6515717776;ایران",
+        "URL:https://aliafsar966.github.io/ali-afsar/",
+        `NOTE;CHARSET=UTF-8:صدور انواع بیمه‌نامه (ثالث، بدنه، عمر، درمان، مسئولیت) | کد پستی: 6515717776${extraSocialNotes ? " | " + extraSocialNotes : ""}`,
+        "END:VCARD"
       ];
 
-      const blob = new Blob([vcardLines.join('\r\n')], {
-        type: 'text/vcard;charset=utf-8'
+      const blob = new Blob([vcardLines.join("\r\n")], {
+        type: "text/vcard;charset=utf-8"
       });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
-      link.download = 'Ali-Afsar-Azki.vcf';
+      link.download = "Ali-Afsar-Azki.vcf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('فایل مخاطب آماده شد؛ برای ذخیره روی آن بزنید.');
+      showToast("فایل مخاطب آماده شد؛ برای ذخیره روی آن بزنید.");
     }
 
     async function shareCard() {
       const shareData = {
-        title: 'علی افسر | مشاور فروش ازکی',
-        text: 'کارت ویزیت دیجیتال آقای علی افسر - مشاور فروش بیمه ازکی',
+        title: "علی افسر | مشاور فروش بیمه ازکی",
+        text: "کارت ویزیت دیجیتال آقای علی افسر - مشاور فروش بیمه ازکی در همدان",
         url: window.location.href
       };
 
@@ -490,17 +858,14 @@
           await navigator.share(shareData);
           return;
         } catch (err) {
-          if (err.name === 'AbortError') return;
+          if (err.name === "AbortError") return;
         }
       }
 
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast('لینک کارت ویزیت کپی شد.');
-      } catch (err) {
-        showToast('لینک صفحه را از نوار آدرس کپی کنید.');
-      }
+      copyText(window.location.href, "لینک کارت ویزیت کپی شد.");
     }
+
+    renderSocialLinks();
   </script>
 </body>
 </html>
