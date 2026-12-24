@@ -811,17 +811,42 @@
       transform: translateY(-1px);
     }
 
-    .nav-dot {
-      width: 36px;
-      height: 36px;
+    .nav-logo {
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
       flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(8, 36, 71, 0.1);
+    }
+
+    .nav-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nav-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-align: right;
+    }
+
+    .nav-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .nav-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .sheet-full-btn {
@@ -1321,8 +1346,8 @@
     const OFFICE_LOCATION = {
       address: "همدان، خیابان سی‌متری فرهنگ، میدان ادب، نبش آرام غربی",
       googleMapsUrl: "https://maps.app.goo.gl/ezDhZryrUkFQtYZ46",
-      lat: "",   // اختیاری: در صورت وارد کردن عرض جغرافیایی دقیق، نشان/بلد/ویز هم مستقیم روی همان نقطه باز می‌شوند
-      lng: ""    // اختیاری: طول جغرافیایی دقیق
+      lat: "34.778738",   // مختصات دقیق میدان ادب، خیابان فرهنگ (در صورت نیاز قابل تنظیم دقیق‌تر روی درب دفتر)
+      lng: "48.517297"
     };
 
     /* ۳. تنظیمات شبکه‌های اجتماعی (فقط موارد پرشده نمایش داده می‌شوند) */
@@ -1486,25 +1511,25 @@
 
       const apps = [
         {
-          name: "مسیریاب نشان",
-          badge: "نشان",
-          color: "#1b6ef3",
+          name: "نشان",
+          hint: "مسیریابی مستقیم",
+          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E88FF"/><stop offset="100%" stop-color="#004CE8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#ng)"/><path d="M20 7.5c-5.2 0-9.4 4.1-9.4 9.2 0 6.5 7.7 14 8.7 15a1 1 0 0 0 1.4 0c1-1 8.7-8.5 8.7-15 0-5.1-4.2-9.2-9.4-9.2z" fill="#ffffff"/><path d="M20 11.8l4.4 9.5-4.4-2.1-4.4 2.1 4.4-9.5z" fill="#0B5CFF"/></svg>`,
           url: hasCoords
             ? `https://neshan.org/maps/routing/car/destination/${lat},${lng}`
             : `https://neshan.org/maps/search/${q}`
         },
         {
-          name: "مسیریاب بلد",
-          badge: "بلد",
-          color: "#22a06b",
+          name: "بلد",
+          hint: "نمایش و مسیریابی",
+          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1FD07C"/><stop offset="100%" stop-color="#009E56"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#bg)"/><path d="M12.5 11.5h10.2a4.8 4.8 0 0 1 4.8 4.8v1.2a4.8 4.8 0 0 1-4.8 4.8h-5.4a2.2 2.2 0 0 0 0 4.4H27.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="11.5" r="2.8" fill="#ffffff"/><circle cx="27.5" cy="26.7" r="3.4" fill="#FFE066" stroke="#ffffff" stroke-width="1.6"/></svg>`,
           url: hasCoords
-            ? `https://balad.ir/directions/driving?destination=${lng},${lat}`
+            ? `https://balad.ir/location?latitude=${lat}&longitude=${lng}&zoom=17`
             : `https://balad.ir/search/${q}`
         },
         {
           name: "گوگل مپ",
-          badge: "G",
-          color: "#ea4335",
+          hint: "لوکیشن دقیق دفتر",
+          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#ffffff"/><rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" fill="none" stroke="#dce6f2" stroke-width="1.5"/><path d="M20 7.5c-5.4 0-9.7 4.3-9.7 9.7 0 2.5 1 4.9 2.6 6.7l6.4 8.2a.9.9 0 0 0 1.4 0l6.4-8.2c1.6-1.8 2.6-4.2 2.6-6.7 0-5.4-4.3-9.7-9.7-9.7z" fill="#34A853"/><path d="M20 7.5c-3.1 0-5.9 1.5-7.7 3.8l4.4 3.7a4.2 4.2 0 0 1 6.5-1.1l4.4-3.7A9.6 9.6 0 0 0 20 7.5z" fill="#EA4335"/><path d="M27.6 10.2l-4.4 3.7a4.2 4.2 0 0 1-.4 6.1l4.3 3.6c1.6-1.8 2.6-4.1 2.6-6.4 0-2.7-.8-5.1-2.1-7z" fill="#4285F4"/><path d="M12.3 11.3A9.6 9.6 0 0 0 10.3 17.2c0 2.5 1 4.9 2.6 6.7l4.3-3.6a4.2 4.2 0 0 1-.5-5.3l-4.4-3.7z" fill="#FBBC04"/><circle cx="20" cy="17.2" r="4.1" fill="#ffffff"/></svg>`,
           url: OFFICE_LOCATION.googleMapsUrl
             ? OFFICE_LOCATION.googleMapsUrl
             : hasCoords
@@ -1512,9 +1537,9 @@
               : `https://www.google.com/maps/search/?api=1&query=${q}`
         },
         {
-          name: "مسیریاب ویز",
-          badge: "W",
-          color: "#00b4d8",
+          name: "ویز",
+          hint: "مسیریابی مستقیم",
+          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#47DCFF"/><stop offset="100%" stop-color="#14B8F0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#wg)"/><path d="M21.2 10.2c-5.9 0-10.3 4.1-10.3 9.3 0 1.4.2 2.5-.5 3.3-.6.7-1.6.9-2.2 1-.6.1-.8.8-.3 1.2 1.5 1.3 3.9 2.3 6.8 2.5h10.2c3.8-.5 6.8-3.6 6.8-7.9 0-5.4-4.5-9.4-10.5-9.4z" fill="#ffffff" stroke="#182B49" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.5" cy="28.3" r="2.4" fill="#182B49"/><circle cx="25.2" cy="28.3" r="2.4" fill="#182B49"/><circle cx="18.6" cy="17.4" r="1.35" fill="#182B49"/><circle cx="24.4" cy="17.4" r="1.35" fill="#182B49"/><path d="M18.3 20.8c1 1.7 4.7 1.7 5.7 0" fill="none" stroke="#182B49" stroke-width="1.7" stroke-linecap="round"/></svg>`,
           url: hasCoords
             ? `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`
             : `https://waze.com/ul?q=${q}&navigate=yes`
@@ -1525,8 +1550,11 @@
         .map(
           (app) => `
             <a class="nav-option" href="${app.url}" target="_blank" rel="noopener" onclick="closeSheet('nav-sheet')">
-              <span class="nav-dot" style="background: ${app.color};">${app.badge}</span>
-              <span>${app.name}</span>
+              <span class="nav-logo">${app.logo}</span>
+              <span class="nav-text">
+                <span class="nav-name">${app.name}</span>
+                <span class="nav-hint">${app.hint}</span>
+              </span>
             </a>
           `
         )
