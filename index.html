@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علی افسر | مشاور فروش ازکی</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+  <style>
+    :root {
+      --primary: #0062cc;
+      --primary-light: #0099ff;
+      --accent: #f5b942;
+      --green: #1ea853;
+      --green-dark: #168741;
+      --bg: #eef4fa;
+      --card: #ffffff;
+      --text: #1b2a41;
+      --muted: #5c6f88;
+      --border: #e3ecf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #e6f0fa 0%, #f7fafd 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 36px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 66, 138, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #003e8a 0%, var(--primary) 55%, var(--primary-light) 100%);
+      padding: 24px 20px 66px;
+      text-align: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: var(--card);
+      border-radius: 28px 28px 0 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: -58px auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      padding: 4px;
+      box-shadow: 0 10px 24px rgba(0, 98, 204, 0.25);
+      z-index: 2;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #e9f4ff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fff;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 58px;
+      height: 58px;
+      color: var(--primary);
+    }
+
+    .verified {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: 28px;
+      height: 28px;
+      background: var(--primary-light);
+      border: 3px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .body {
+      padding: 0 20px 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .services {
+      display: inline-block;
+      background: #f0f6fd;
+      color: #2f4b6e;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .info-list {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      text-align: right;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      text-decoration: none;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.18s ease;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-item:hover {
+      background: #edf5ff;
+    }
+
+    .info-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #e4f0ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phone-num {
+      direction: ltr;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.4px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 6px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #edf5ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 98, 204, 0.1);
+    }
+
+    .action-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .btn-call svg { color: var(--primary); }
+    .btn-sms svg { color: #0ea5e9; }
+    .btn-wa svg { color: #25d366; }
+    .btn-share svg { color: #64748b; }
+
+    .save-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(30, 168, 83, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .save-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .save-btn:active {
+      transform: scale(0.98);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1b2a41;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: #8a9bb0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="brand-badge">
+        <span>ازکی‌سلر</span>
+        <span>•</span>
+        <span>azkiseller</span>
+      </div>
+    </header>
+
+    <div class="avatar-wrap">
+      <div class="avatar-inner">
+        <img
+          src="avatar.jpg"
+          alt="علی افسر"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg class="avatar-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+      <div class="verified" title="مشاور رسمی">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <section class="body">
+      <h1>علی افسر</h1>
+      <p class="subtitle">مشاور فروش ازکی</p>
+      <div class="services">
+        صدور انواع بیمه‌نامه: ثالث • بدنه • عمر • درمان • مسئولیت
+      </div>
+
+      <div class="info-list">
+        <a class="info-item" href="tel:+989188180128">
+          <span class="info-label">
+            <span class="info-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </span>
+            تلفن همراه
+          </span>
+          <span class="phone-num">0918 818 0128</span>
+        </a>
+
+        <a class="info-item" href="tel:+988138227307">
+          <span class="info-label">
+            <span class="info-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            تلفن ثابت ۱
+          </span>
+          <span class="phone-num">081-38227307</span>
+        </a>
+
+        <a class="info-item" href="tel:+988138227685">
+          <span class="info-label">
+            <span class="info-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            تلفن ثابت ۲
+          </span>
+          <span class="phone-num">081-38227685</span>
+        </a>
+      </div>
+
+      <div class="quick-actions">
+        <a class="action-btn btn-call" href="tel:+989188180128">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>تماس</span>
+        </a>
+
+        <a class="action-btn btn-sms" href="sms:+989188180128">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>پیامک</span>
+        </a>
+
+        <a class="action-btn btn-wa" href="https://wa.me/989188180128" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>واتساپ</span>
+        </a>
+
+        <button class="action-btn btn-share" type="button" onclick="shareCard()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>ارسال</span>
+        </button>
+      </div>
+
+      <button class="save-btn" type="button" onclick="downloadVCard()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+        <span>ذخیره به عنوان مخاطب</span>
+      </button>
+
+      <div class="footer">کارت ویزیت دیجیتال علی افسر • مشاور فروش ازکی</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function downloadVCard() {
+      const vcardLines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N;CHARSET=UTF-8:افسر;علی;;;',
+        'FN;CHARSET=UTF-8:علی افسر - مشاور فروش ازکی',
+        'ORG;CHARSET=UTF-8:ازکی',
+        'TITLE;CHARSET=UTF-8:مشاور فروش بیمه',
+        'TEL;TYPE=CELL,VOICE:+989188180128',
+        'TEL;TYPE=WORK,VOICE:+988138227307',
+        'TEL;TYPE=WORK,VOICE:+988138227685',
+        'URL:https://azki.com',
+        'NOTE;CHARSET=UTF-8:صدور انواع بیمه‌نامه (ثالث، بدنه، عمر، درمان، مسئولیت)',
+        'END:VCARD'
+      ];
+
+      const blob = new Blob([vcardLines.join('\r\n')], {
+        type: 'text/vcard;charset=utf-8'
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Ali-Afsar-Azki.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('فایل مخاطب آماده شد؛ برای ذخیره روی آن بزنید.');
+    }
+
+    async function shareCard() {
+      const shareData = {
+        title: 'علی افسر | مشاور فروش ازکی',
+        text: 'کارت ویزیت دیجیتال آقای علی افسر - مشاور فروش بیمه ازکی',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('لینک کارت ویزیت کپی شد.');
+      } catch (err) {
+        showToast('لینک صفحه را از نوار آدرس کپی کنید.');
+      }
+    }
+  </script>
+</body>
+</html>
