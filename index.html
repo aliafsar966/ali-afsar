@@ -401,23 +401,21 @@
     .social-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .social-grid.two-cols {
-      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
     }
 
     .social-card {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 16px;
       text-decoration: none;
       background: var(--surface);
       border: 1px solid var(--border);
+      cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
@@ -427,10 +425,24 @@
       border-color: #bfd8f5;
     }
 
+    .social-card.coming-soon {
+      background: #f9fbfe;
+      border-style: dashed;
+      border-color: #d3e1f0;
+    }
+
+    .social-card.coming-soon .social-icon {
+      opacity: 0.72;
+    }
+
+    .social-card.coming-soon .social-name {
+      color: #465b75;
+    }
+
     .social-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-align: right;
       min-width: 0;
     }
@@ -451,7 +463,7 @@
       font-weight: 800;
       color: var(--navy);
       display: block;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .social-handle {
@@ -464,6 +476,23 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .social-handle.rtl-note {
+      direction: rtl;
+      font-size: 11.5px;
+      color: #7c90a8;
+    }
+
+    .soon-badge {
+      background: #eaf2fb;
+      color: #4d6b8f;
+      border: 1px solid #d2e2f4;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .social-arrow {
@@ -685,23 +714,26 @@
   <script>
     /* =====================================================================
        تنظیمات شبکه‌های اجتماعی:
-       هر زمان خواستید اکانت جدید اضافه کنید، کافی است مقدار روبه‌روی آن را
-       داخل گیومه وارد کنید تا دکمه‌اش به‌صورت خودکار با آیکون اختصاصی نمایش داده شود.
+       گزینه‌های «بله»، «واتساپ»، «اینستاگرام»، «تلگرام»، «ایتا» و «روبیکا» روی صفحه
+       نمایش داده می‌شوند. بله فعال است و بقیه تا زمان تکمیل با برچسب «به‌زودی»
+       نشان داده می‌شوند. هر زمان اکانت ساخته شد، فقط آیدی یا شماره را داخل گیومه
+       وارد کنید تا بلافاصله لینک مستقیم آن فعال شود.
        ===================================================================== */
     const SOCIAL_CONFIG = {
-      bale: "aliafsar9",       // آیدی بله (بدون @) — فعال
-      whatsapp: "",            // مثال برای فعال‌سازی: "989188180128"
-      instagram: "",           // مثال برای فعال‌سازی: "ali.afsar.bimeh" (بدون @)
-      telegram: "",            // مثال برای فعال‌سازی: "aliafsar9" (بدون @)
-      eitaa: "",               // مثال برای فعال‌سازی: "aliafsar9" (بدون @)
-      rubika: "",              // مثال برای فعال‌سازی: "aliafsar9" (بدون @)
-      website: ""              // مثال برای فعال‌سازی: "https://azki.com"
+      bale: "aliafsar9",       // فعال — آیدی بله (بدون @)
+      whatsapp: "",            // بعد از ساخت اکانت، شماره با 98 وارد شود؛ مثال: "989188180128"
+      instagram: "",           // بعد از ساخت اکانت، آیدی بدون @ وارد شود؛ مثال: "ali.afsar.azki"
+      telegram: "",            // بعد از ساخت اکانت، آیدی بدون @ وارد شود؛ مثال: "aliafsar9"
+      eitaa: "",               // بعد از ساخت اکانت، آیدی بدون @ وارد شود؛ مثال: "aliafsar9"
+      rubika: "",              // بعد از ساخت اکانت، آیدی بدون @ وارد شود؛ مثال: "aliafsar9"
+      website: ""              // اختیاری — در صورت وارد کردن لینک، دکمه وب‌سایت هم ظاهر می‌شود
     };
 
     const SOCIAL_PLATFORMS = [
       {
         key: "bale",
         name: "پیام‌رسان بله",
+        showWhenEmpty: true,
         color: "#0b9b7d",
         buildUrl: (v) => `https://ble.ir/${v.replace(/^@/, "")}`,
         formatHandle: (v) => `@${v.replace(/^@/, "")}`,
@@ -710,6 +742,7 @@
       {
         key: "whatsapp",
         name: "واتساپ",
+        showWhenEmpty: true,
         color: "#22c55e",
         buildUrl: (v) => `https://wa.me/${v.replace(/[^0-9]/g, "")}`,
         formatHandle: (v) => `+${v.replace(/[^0-9]/g, "")}`,
@@ -718,6 +751,7 @@
       {
         key: "instagram",
         name: "اینستاگرام",
+        showWhenEmpty: true,
         color: "linear-gradient(135deg, #f58529, #dd2a7b, #8134af)",
         buildUrl: (v) => `https://instagram.com/${v.replace(/^@/, "")}`,
         formatHandle: (v) => `@${v.replace(/^@/, "")}`,
@@ -726,6 +760,7 @@
       {
         key: "telegram",
         name: "تلگرام",
+        showWhenEmpty: true,
         color: "#0088cc",
         buildUrl: (v) => `https://t.me/${v.replace(/^@/, "")}`,
         formatHandle: (v) => `@${v.replace(/^@/, "")}`,
@@ -734,6 +769,7 @@
       {
         key: "eitaa",
         name: "ایتا",
+        showWhenEmpty: true,
         color: "#ef6c00",
         buildUrl: (v) => `https://eitaa.com/${v.replace(/^@/, "")}`,
         formatHandle: (v) => `@${v.replace(/^@/, "")}`,
@@ -742,6 +778,7 @@
       {
         key: "rubika",
         name: "روبیکا",
+        showWhenEmpty: true,
         color: "#7c3aed",
         buildUrl: (v) => `https://rubika.ir/${v.replace(/^@/, "")}`,
         formatHandle: (v) => `@${v.replace(/^@/, "")}`,
@@ -750,6 +787,7 @@
       {
         key: "website",
         name: "وب‌سایت",
+        showWhenEmpty: false,
         color: "#0062cc",
         buildUrl: (v) => (v.startsWith("http") ? v : `https://${v}`),
         formatHandle: (v) => v.replace(/^https?:\/\//, ""),
@@ -760,37 +798,53 @@
     function renderSocialLinks() {
       const grid = document.getElementById("social-grid");
       const section = document.getElementById("social-section");
-      const activeItems = SOCIAL_PLATFORMS.filter(
-        (p) => SOCIAL_CONFIG[p.key] && SOCIAL_CONFIG[p.key].trim() !== ""
-      );
+      const visibleItems = SOCIAL_PLATFORMS.filter((p) => {
+        const val = (SOCIAL_CONFIG[p.key] || "").trim();
+        return val !== "" || p.showWhenEmpty;
+      });
 
-      if (activeItems.length === 0) {
+      if (visibleItems.length === 0) {
         section.style.display = "none";
         return;
       }
 
-      if (activeItems.length >= 2) {
-        grid.classList.add("two-cols");
-      }
-
-      grid.innerHTML = activeItems.map((p) => {
-        const val = SOCIAL_CONFIG[p.key].trim();
-        const url = p.buildUrl(val);
-        const handle = p.formatHandle(val);
-        return `
-          <a class="social-card" href="${url}" target="_blank" rel="noopener">
-            <div class="social-left">
-              <span class="social-icon" style="background: ${p.color};">${p.icon}</span>
-              <div>
-                <span class="social-name">${p.name}</span>
-                <span class="social-handle">${handle}</span>
+      grid.innerHTML = visibleItems.map((p) => {
+        const val = (SOCIAL_CONFIG[p.key] || "").trim();
+        if (val !== "") {
+          const url = p.buildUrl(val);
+          const handle = p.formatHandle(val);
+          return `
+            <a class="social-card" href="${url}" target="_blank" rel="noopener">
+              <div class="social-left">
+                <span class="social-icon" style="background: ${p.color};">${p.icon}</span>
+                <div>
+                  <span class="social-name">${p.name}</span>
+                  <span class="social-handle">${handle}</span>
+                </div>
               </div>
-            </div>
-            <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </a>
-        `;
+              <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </a>
+          `;
+        } else {
+          return `
+            <button
+              class="social-card coming-soon"
+              type="button"
+              onclick="showToast('اکانت ${p.name} به‌زودی فعال می‌شود.')"
+            >
+              <div class="social-left">
+                <span class="social-icon" style="background: ${p.color};">${p.icon}</span>
+                <div>
+                  <span class="social-name">${p.name}</span>
+                  <span class="social-handle rtl-note">در حال راه‌اندازی</span>
+                </div>
+              </div>
+              <span class="soon-badge">به‌زودی</span>
+            </button>
+          `;
+        }
       }).join("");
     }
 
@@ -812,7 +866,7 @@
 
     function downloadVCard() {
       const extraSocialNotes = SOCIAL_PLATFORMS
-        .filter((p) => SOCIAL_CONFIG[p.key] && SOCIAL_CONFIG[p.key].trim() !== "")
+        .filter((p) => (SOCIAL_CONFIG[p.key] || "").trim() !== "")
         .map((p) => `${p.name}: ${p.formatHandle(SOCIAL_CONFIG[p.key].trim())}`)
         .join(" | ");
 
