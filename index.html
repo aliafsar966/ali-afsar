@@ -785,42 +785,59 @@
 
     .nav-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 9px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .nav-option {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 15px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
       text-decoration: none;
       color: var(--navy);
-      font-size: 13.5px;
-      font-weight: 800;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .nav-option:hover {
       background: #ebf4ff;
       border-color: #bdd8f6;
       transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(8, 36, 71, 0.07);
+    }
+
+    .nav-option-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
     .nav-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
-      box-shadow: 0 4px 10px rgba(8, 36, 71, 0.1);
+      background: #ffffff;
+      border: 1px solid #e1ebf5;
+      box-shadow: 0 4px 10px rgba(8, 36, 71, 0.08);
+    }
+
+    .nav-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .nav-logo svg {
@@ -829,24 +846,42 @@
       display: block;
     }
 
+    .nav-logo .nav-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
     .nav-text {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       text-align: right;
     }
 
     .nav-name {
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--navy);
       line-height: 1.3;
     }
 
     .nav-hint {
-      font-size: 11px;
+      font-size: 11.8px;
       font-weight: 600;
       color: var(--muted);
+    }
+
+    .nav-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #e7f1fd;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .sheet-full-btn {
@@ -1342,12 +1377,14 @@
       note: "پاسخگویی غیرحضوری و مشاوره در بله و واتساپ در تمام ایام هفته"
     };
 
-    /* ۲. تنظیمات موقعیت مکانی دفتر برای گوگل مپ، نشان، بلد و ویز */
+    /* ۲. تنظیمات موقعیت مکانی دفتر برای نشان، بلد و گوگل مپ */
     const OFFICE_LOCATION = {
       address: "همدان، خیابان سی‌متری فرهنگ، میدان ادب، نبش آرام غربی",
-      googleMapsUrl: "https://maps.app.goo.gl/ezDhZryrUkFQtYZ46",
-      lat: "34.778738",   // مختصات دقیق میدان ادب، خیابان فرهنگ (در صورت نیاز قابل تنظیم دقیق‌تر روی درب دفتر)
-      lng: "48.517297"
+      lat: "34.77891040036323",
+      lng: "48.5174849049028",
+      neshanUrl: "https://neshan.org/maps?lat=34.77891040036323&lng=48.5174849049028",
+      baladUrl: "https://balad.ir/directions/driving?destination=48.51746922926375%2C34.778929920896545#15/34.77928/48.52176",
+      googleMapsUrl: "https://maps.app.goo.gl/ezDhZryrUkFQtYZ46"
     };
 
     /* ۳. تنظیمات شبکه‌های اجتماعی (فقط موارد پرشده نمایش داده می‌شوند) */
@@ -1503,61 +1540,66 @@
         .join("");
     }
 
-    function renderNavApps() {
-      const lat = OFFICE_LOCATION.lat.trim();
-      const lng = OFFICE_LOCATION.lng.trim();
-      const hasCoords = lat !== "" && lng !== "";
-      const q = encodeURIComponent(OFFICE_LOCATION.address);
+    function handleNavIconLoad(img) {
+      if (img.naturalWidth < 32) {
+        img.style.display = "none";
+        if (img.nextElementSibling) img.nextElementSibling.style.display = "block";
+      }
+    }
 
+    function handleNavIconError(img) {
+      img.style.display = "none";
+      if (img.nextElementSibling) img.nextElementSibling.style.display = "block";
+    }
+
+    function renderNavApps() {
       const apps = [
         {
-          name: "نشان",
-          hint: "مسیریابی مستقیم",
-          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E88FF"/><stop offset="100%" stop-color="#004CE8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#ng)"/><path d="M20 7.5c-5.2 0-9.4 4.1-9.4 9.2 0 6.5 7.7 14 8.7 15a1 1 0 0 0 1.4 0c1-1 8.7-8.5 8.7-15 0-5.1-4.2-9.2-9.4-9.2z" fill="#ffffff"/><path d="M20 11.8l4.4 9.5-4.4-2.1-4.4 2.1 4.4-9.5z" fill="#0B5CFF"/></svg>`,
-          url: hasCoords
-            ? `https://neshan.org/maps/routing/car/destination/${lat},${lng}`
-            : `https://neshan.org/maps/search/${q}`
+          name: "مسیریاب نشان",
+          hint: "مشاهده موقعیت و شروع مسیریابی",
+          iconUrl: "https://www.google.com/s2/favicons?domain=neshan.org&sz=128",
+          fallbackSvg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2280FF"/><stop offset="100%" stop-color="#0D52E8"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#nsg)"/><circle cx="24" cy="24" r="14" fill="rgba(255,255,255,0.16)"/><path d="M24 11.5L33.5 34.5L24 29.2L14.5 34.5L24 11.5Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+          url: OFFICE_LOCATION.neshanUrl
         },
         {
-          name: "بلد",
-          hint: "نمایش و مسیریابی",
-          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1FD07C"/><stop offset="100%" stop-color="#009E56"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#bg)"/><path d="M12.5 11.5h10.2a4.8 4.8 0 0 1 4.8 4.8v1.2a4.8 4.8 0 0 1-4.8 4.8h-5.4a2.2 2.2 0 0 0 0 4.4H27.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.5" cy="11.5" r="2.8" fill="#ffffff"/><circle cx="27.5" cy="26.7" r="3.4" fill="#FFE066" stroke="#ffffff" stroke-width="1.6"/></svg>`,
-          url: hasCoords
-            ? `https://balad.ir/location?latitude=${lat}&longitude=${lng}&zoom=17`
-            : `https://balad.ir/search/${q}`
+          name: "مسیریاب بلد",
+          hint: "مسیریابی مستقیم با خودرو",
+          iconUrl: "https://www.google.com/s2/favicons?domain=balad.ir&sz=128",
+          fallbackSvg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="blg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18C973"/><stop offset="100%" stop-color="#009E55"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#blg)"/><path d="M34.5 13.5L12.5 22.8L22.2 25.8L25.2 35.5L34.5 13.5Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+          url: OFFICE_LOCATION.baladUrl
         },
         {
           name: "گوگل مپ",
-          hint: "لوکیشن دقیق دفتر",
-          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#ffffff"/><rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" fill="none" stroke="#dce6f2" stroke-width="1.5"/><path d="M20 7.5c-5.4 0-9.7 4.3-9.7 9.7 0 2.5 1 4.9 2.6 6.7l6.4 8.2a.9.9 0 0 0 1.4 0l6.4-8.2c1.6-1.8 2.6-4.2 2.6-6.7 0-5.4-4.3-9.7-9.7-9.7z" fill="#34A853"/><path d="M20 7.5c-3.1 0-5.9 1.5-7.7 3.8l4.4 3.7a4.2 4.2 0 0 1 6.5-1.1l4.4-3.7A9.6 9.6 0 0 0 20 7.5z" fill="#EA4335"/><path d="M27.6 10.2l-4.4 3.7a4.2 4.2 0 0 1-.4 6.1l4.3 3.6c1.6-1.8 2.6-4.1 2.6-6.4 0-2.7-.8-5.1-2.1-7z" fill="#4285F4"/><path d="M12.3 11.3A9.6 9.6 0 0 0 10.3 17.2c0 2.5 1 4.9 2.6 6.7l4.3-3.6a4.2 4.2 0 0 1-.5-5.3l-4.4-3.7z" fill="#FBBC04"/><circle cx="20" cy="17.2" r="4.1" fill="#ffffff"/></svg>`,
+          hint: "لوکیشن دقیق دفتر در Google Maps",
+          iconUrl: "",
+          fallbackSvg: `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="gmpin"><path d="M24 6C16.27 6 10 12.27 10 20c0 9.8 11.4 19.6 13.1 21.1a1.4 1.4 0 0 0 1.8 0C26.6 39.6 38 29.8 38 20c0-7.73-6.27-14-14-14z"/></clipPath></defs><rect width="48" height="48" rx="12" fill="#ffffff"/><rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#dce6f2" stroke-width="1.5"/><g clip-path="url(#gmpin)"><rect x="8" y="4" width="32" height="40" fill="#34A853"/><polygon points="8,14 25,25 14,38 8,32" fill="#FBBC04"/><polygon points="8,4 28,4 22,22 8,16" fill="#EA4335"/><polygon points="26,4 35,8 24,20 19,15" fill="#1A73E8"/><polygon points="34,7 40,16 37,26 24,20" fill="#4285F4"/></g><circle cx="24" cy="19.5" r="5.3" fill="#ffffff"/></svg>`,
           url: OFFICE_LOCATION.googleMapsUrl
-            ? OFFICE_LOCATION.googleMapsUrl
-            : hasCoords
-              ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
-              : `https://www.google.com/maps/search/?api=1&query=${q}`
-        },
-        {
-          name: "ویز",
-          hint: "مسیریابی مستقیم",
-          logo: `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#47DCFF"/><stop offset="100%" stop-color="#14B8F0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#wg)"/><path d="M21.2 10.2c-5.9 0-10.3 4.1-10.3 9.3 0 1.4.2 2.5-.5 3.3-.6.7-1.6.9-2.2 1-.6.1-.8.8-.3 1.2 1.5 1.3 3.9 2.3 6.8 2.5h10.2c3.8-.5 6.8-3.6 6.8-7.9 0-5.4-4.5-9.4-10.5-9.4z" fill="#ffffff" stroke="#182B49" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.5" cy="28.3" r="2.4" fill="#182B49"/><circle cx="25.2" cy="28.3" r="2.4" fill="#182B49"/><circle cx="18.6" cy="17.4" r="1.35" fill="#182B49"/><circle cx="24.4" cy="17.4" r="1.35" fill="#182B49"/><path d="M18.3 20.8c1 1.7 4.7 1.7 5.7 0" fill="none" stroke="#182B49" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-          url: hasCoords
-            ? `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`
-            : `https://waze.com/ul?q=${q}&navigate=yes`
         }
       ];
 
       document.getElementById("nav-options-grid").innerHTML = apps
-        .map(
-          (app) => `
+        .map((app) => {
+          const logoHtml = app.iconUrl
+            ? `<img src="${app.iconUrl}" alt="${app.name}" onload="handleNavIconLoad(this)" onerror="handleNavIconError(this)" /><span class="nav-fallback">${app.fallbackSvg}</span>`
+            : app.fallbackSvg;
+
+          return `
             <a class="nav-option" href="${app.url}" target="_blank" rel="noopener" onclick="closeSheet('nav-sheet')">
-              <span class="nav-logo">${app.logo}</span>
-              <span class="nav-text">
-                <span class="nav-name">${app.name}</span>
-                <span class="nav-hint">${app.hint}</span>
+              <span class="nav-option-main">
+                <span class="nav-logo">${logoHtml}</span>
+                <span class="nav-text">
+                  <span class="nav-name">${app.name}</span>
+                  <span class="nav-hint">${app.hint}</span>
+                </span>
+              </span>
+              <span class="nav-chevron" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
               </span>
             </a>
-          `
-        )
+          `;
+        })
         .join("");
     }
 
